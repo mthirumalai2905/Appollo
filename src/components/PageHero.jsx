@@ -1,10 +1,13 @@
-export default function PageHero({ title, image, children }) {
+// The opening of every Appollo page: a large title, a short lead, and room for what comes next.
+export default function PageHero({ title, lead, children }) {
   return (
-    <section className="page-hero" data-theme="dark">
-      <img className="page-hero__media" src={image} alt="" />
-      <div className="container page-hero__content">
+    <section className="page-hero" data-theme="light">
+      <div className="container">
         <h1>{title}</h1>
-        {children}
+        <div>
+          {lead && <p className="lead">{lead}</p>}
+          {children}
+        </div>
       </div>
     </section>
   )

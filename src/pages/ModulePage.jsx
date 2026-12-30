@@ -1,69 +1,57 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import ArrowLink from '../components/ArrowLink'
+import Closing from '../components/Closing'
+import ModuleList from '../components/ModuleList'
 import PageHero from '../components/PageHero'
-import { modules } from '../data'
+import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
 export default function ModulePage() {
+  const { t, data } = useLanguage()
+  const { modules } = data
   const { slug } = useParams()
-  const item = modules.find((entry) => entry.slug === slug)
-  usePageTitle(item ? item.title : 'Platform')
+  const index = modules.findIndex((entry) => entry.slug === slug)
+  const item = modules[index]
+  usePageTitle(item ? item.title : 'Appollo FDVU')
 
   if (!item) {
     return (
-      <section className="section missing" data-theme="light">
-        <div className="container">
-          <h1>This module is not on the platform page.</h1>
-          <ArrowLink to="/platform">Back to the platform</ArrowLink>
-        </div>
-      </section>
+      <PageHero title={t('We could not find that module.', 'Vi fant ikke den modulen.')}>
+        <ArrowLink to="/products/fdvu">{t('All modules', 'Alle moduler')}</ArrowLink>
+      </PageHero>
     )
   }
 
-  const others = modules.filter((entry) => entry.slug !== item.slug).slice(0, 5)
+  const next = [1, 2, 3, 4].map((step) => modules[(index + step) % modules.length])
 
   return (
     <>
-      <PageHero title={item.title} image={item.image} />
-      <section className="section" data-theme="light">
-        <div className="container">
-          <div className="split">
-            <h2>In ASTRID FDVU</h2>
-            <div className="prose">
-              <p>{item.lead}</p>
-              <p>{item.body}</p>
-              <ArrowLink to="/contact" solid>
-                Book a demo
-              </ArrowLink>
-            </div>
-          </div>
-          <div className="split split--top module-points">
-            <h2>What it covers</h2>
-            <ul className="ticks">
-              {item.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
+      <PageHero title={item.title} lead={item.lead} />
+      {item.screen && (
+        <section className="container module-screen" data-theme="light">
+          <img src={item.screen} alt="" />
+        </section>
+      )}
+      <section className="section section--ruled" data-theme="light">
+        <div className="container split">
+          <p className="module-body">{item.body}</p>
+          <ul className="points">
+            {item.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="band band--tight" data-theme="dark">
+      <section className="section section--mist" data-theme="light">
         <div className="container">
-          <div className="split split--top">
-            <h2>More of the platform</h2>
-            <ul className="resource-list">
-              {others.map((entry) => (
-                <li key={entry.slug}>
-                  <Link to={`/platform/${entry.slug}`}>
-                    <span aria-hidden="true">→</span>
-                    {entry.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="head">
+            <h2>{t('More modules', 'Flere moduler')}</h2>
+            <ArrowLink to="/products/fdvu">{t('See all modules', 'Se alle modulene')}</ArrowLink>
           </div>
+          <ModuleList items={next} />
         </div>
       </section>
+      <Closing topic="fdvu" />
     </>
   )
 }

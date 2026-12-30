@@ -1,121 +1,123 @@
 import { useState } from 'react'
-import PageHero from '../components/PageHero'
-import { email, images, phone, phoneHref } from '../data'
+import { useSearchParams } from 'react-router-dom'
+import { address, email, phone, phoneHref } from '../data'
+import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
 const topics = [
-  'Full platform demo',
-  'FDV documentation',
-  'Fire safety (ORRABrann)',
-  'Mobile app',
-  'Not sure yet',
+  { id: 'fdvu', label: ['Appollo FDVU', 'Appollo FDVU'] },
+  { id: 'astrid', label: ['Astrid AI', 'Astrid AI'] },
+  { id: 'airapp', label: ['AirApp', 'AirApp'] },
+  { id: 'fire', label: ['Fire safety (ORRABrann)', 'Brannsikkerhet (ORRABrann)'] },
+  { id: 'unsure', label: ['Not sure yet', 'Ikke sikker ennå'] },
 ]
 
 export default function Contact() {
-  usePageTitle('Contact')
+  const { t } = useLanguage()
+  const [params] = useSearchParams()
   const [sent, setSent] = useState(false)
+  usePageTitle(t('Contact', 'Kontakt'))
+
+  const asked = topics.some((topic) => topic.id === params.get('topic')) ? params.get('topic') : 'fdvu'
 
   function onSubmit(event) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get('name') || '')
-    const organisation = String(data.get('organisation') || '')
-    const from = String(data.get('email') || '')
-    const tel = String(data.get('phone') || '')
-    const topic = String(data.get('topic') || '')
-    const message = String(data.get('message') || '')
+    const form = new FormData(event.currentTarget)
+    const value = (name) => String(form.get(name) || '')
+    const topic = topics.find((entry) => entry.id === value('topic'))
     const body = [
-      `Name: ${name}`,
-      `Organisation: ${organisation}`,
-      `Email: ${from}`,
-      `Phone: ${tel}`,
-      `Topic: ${topic}`,
+      `${t('Name', 'Navn')}: ${value('name')}`,
+      `${t('Organisation', 'Organisasjon')}: ${value('organisation')}`,
+      `${t('Email', 'E-post')}: ${value('email')}`,
+      `${t('Phone', 'Telefon')}: ${value('phone')}`,
+      `${t('Topic', 'Tema')}: ${t(...topic.label)}`,
       '',
-      message,
+      value('message'),
     ].join('\n')
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-      `Demo request from ${organisation || name}`,
-    )}&body=${encodeURIComponent(body)}`
+    const subject = `${t('Demo request from', 'Forespørsel om demo fra')} ${value('organisation') || value('name')}`
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
 
   return (
     <>
-      <PageHero title="Contact" image={images.dusk} />
-      <section className="section" data-theme="light">
-        <div className="container">
-          <div className="split split--top">
+      <section className="page-hero contact" data-theme="light">
+        <div className="container split">
             <div>
-              <h2>Book a demo</h2>
-              <p className="lede">
-                Tell us about the portfolio and what you want to see. We will
-                reply from {email}.
+              <h1>{t('Book a demo', 'Book en demo')}</h1>
+              <p className="lead">
+                {t(
+                  'Tell us about the portfolio and what you want to see.',
+                  'Fortell oss om porteføljen og hva dere vil se.',
+                )}
               </p>
               <dl className="contact-facts">
                 <div>
-                  <dt>Email</dt>
+                  <dt>{t('Email', 'E-post')}</dt>
                   <dd>
                     <a href={`mailto:${email}`}>{email}</a>
                   </dd>
                 </div>
                 <div>
-                  <dt>Phone</dt>
+                  <dt>{t('Phone', 'Telefon')}</dt>
                   <dd>
                     <a href={phoneHref}>{phone}</a>
                   </dd>
                 </div>
                 <div>
-                  <dt>Studio</dt>
-                  <dd>Oslo, Norway</dd>
+                  <dt>{t('Office', 'Kontor')}</dt>
+                  <dd>{address}</dd>
                 </div>
               </dl>
             </div>
 
             {sent ? (
               <div className="form-success">
-                <h3>Your email app should be open.</h3>
+                <h3>{t('Your email app should be open.', 'E-postprogrammet ditt skal nå være åpent.')}</h3>
                 <p>
-                  The demo request is addressed to {email}. If nothing opened,
-                  send the same note directly and we will follow up.
+                  {t(
+                    `Send the message to reach us. If nothing opened, write to ${email}.`,
+                    `Send meldingen for å nå oss. Hvis ingenting åpnet seg, kan du skrive til ${email}.`,
+                  )}
                 </p>
               </div>
             ) : (
               <form className="demo-form" onSubmit={onSubmit}>
                 <label>
-                  Name
+                  {t('Name', 'Navn')}
                   <input name="name" type="text" required autoComplete="name" />
                 </label>
                 <label>
-                  Organisation
+                  {t('Organisation', 'Organisasjon')}
                   <input name="organisation" type="text" required autoComplete="organization" />
                 </label>
                 <label>
-                  Email
+                  {t('Email', 'E-post')}
                   <input name="email" type="email" required autoComplete="email" />
                 </label>
                 <label>
-                  Phone
+                  {t('Phone', 'Telefon')}
                   <input name="phone" type="tel" autoComplete="tel" />
                 </label>
                 <label>
-                  What should we show you?
-                  <select name="topic" defaultValue={topics[0]}>
+                  {t('What should we show you?', 'Hva skal vi vise dere?')}
+                  <select name="topic" defaultValue={asked}>
                     {topics.map((topic) => (
-                      <option key={topic}>{topic}</option>
+                      <option key={topic.id} value={topic.id}>
+                        {t(...topic.label)}
+                      </option>
                     ))}
                   </select>
                 </label>
                 <label>
-                  About the portfolio
+                  {t('About the portfolio', 'Om porteføljen')}
                   <textarea name="message" rows="5" required />
                 </label>
-                <button className="arrow-link arrow-link--solid" type="submit">
-                  <span aria-hidden="true">↳</span>
-                  Book a demo
+                <button className="button" type="submit">
+                  {t('Book a demo', 'Book en demo')}
                 </button>
               </form>
             )}
-          </div>
         </div>
       </section>
     </>

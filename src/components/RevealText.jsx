@@ -18,8 +18,8 @@ export default function RevealText({ text }) {
         return
       }
       const viewH = window.innerHeight || 1
-      const fullAt = viewH * 0.2
-      const dimAt = viewH * 0.34
+      const fullAt = viewH * 0.55
+      const dimAt = viewH * 0.85
       words.forEach((word) => {
         const top = word.getBoundingClientRect().top
         const progress = (dimAt - top) / (dimAt - fullAt)

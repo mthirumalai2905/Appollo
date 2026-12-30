@@ -8,21 +8,24 @@ export default function BackgroundVideo({ src, poster, className }) {
     if (!video) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    const sync = () => {
-      if (motion.matches) {
-        video.pause()
-        return
-      }
-      const start = () => {
-        video.play().catch(() => {})
-      }
-      if (video.readyState >= 2) start()
-      else video.addEventListener('canplay', start, { once: true })
-    }
+    let visible = true
 
-    sync()
+    const sync = () => {
+      if (motion.matches || !visible) video.pause()
+      else video.play().catch(() => {})
+    }
+    // Off screen it stops, so the rest of the page has the machine to itself.
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+
+    observer.observe(video)
     motion.addEventListener('change', sync)
-    return () => motion.removeEventListener('change', sync)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', sync)
+    }
   }, [src])
 
   return (

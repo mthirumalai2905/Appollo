@@ -1,27 +1,9 @@
 import { Link } from 'react-router-dom'
 
-export default function ArrowLink({ to, href, children, solid = false }) {
-  const className = `arrow-link${solid ? ' arrow-link--solid' : ''}`
-  const inner = (
-    <>
-      <span className="arrow-link__mark" aria-hidden="true">
-        ↳
-      </span>
-      <span>{children}</span>
-    </>
-  )
-
-  if (href) {
-    return (
-      <a className={className} href={href}>
-        {inner}
-      </a>
-    )
-  }
-
+export default function ArrowLink({ to, children, solid = false }) {
   return (
-    <Link className={className} to={to}>
-      {inner}
+    <Link className={solid ? 'button' : 'text-link'} to={to}>
+      {children}
     </Link>
   )
 }
