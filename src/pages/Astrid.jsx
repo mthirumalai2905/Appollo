@@ -131,6 +131,24 @@ export default function Astrid() {
         </div>
       </section>
 
+      <section className="astrid-door astrid-robot" data-theme="dark">
+        <SceneImage className="astrid-hero__media" src="/astrid/robot-night.jpg" alt={t('A humanoid robot outside Astrid’s open, lit door at night', 'En humanoid robot utenfor Astrids åpne, opplyste dør om natten')} />
+        <div className="container">
+          <div>
+            <h2>{t('One day, Astrid will have hands', 'En dag får Astrid hender')}</h2>
+            <p>
+              {t(
+                'We are preparing Astrid to work with humanoids and inspection robots. The rule stays the same: you decide.',
+                'Vi forbereder Astrid på å jobbe med humanoider og inspeksjonsroboter. Regelen er den samme: Du bestemmer.',
+              )}
+            </p>
+            <Link className="text-link" to="/robots">
+              {t('Sensors and robots', 'Sensorer og roboter')}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="astrid-section" data-theme="dark">
         <div className="container astrid-end">
           <h2>{t('Works with what you already have', 'Virker sammen med det dere allerede har')}</h2>

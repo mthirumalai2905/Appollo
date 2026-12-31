@@ -8,6 +8,7 @@ const topics = [
   { id: 'fdvu', label: ['Appollo FDVU', 'Appollo FDVU'] },
   { id: 'astrid', label: ['Astrid AI', 'Astrid AI'] },
   { id: 'airapp', label: ['AirApp', 'AirApp'] },
+  { id: 'robots', label: ['Sensors and robots', 'Sensorer og roboter'] },
   { id: 'fire', label: ['Fire safety (ORRABrann)', 'Brannsikkerhet (ORRABrann)'] },
   { id: 'unsure', label: ['Not sure yet', 'Ikke sikker ennå'] },
 ]
