@@ -1,3 +1,4 @@
+import ArrowLink from '../components/ArrowLink'
 import Closing from '../components/Closing'
 import ModuleList from '../components/ModuleList'
 import PageHero from '../components/PageHero'
@@ -80,6 +81,9 @@ export default function Fdvu() {
               </figcaption>
             </figure>
           ))}
+        </div>
+        <div className="container screens-more">
+          <ArrowLink to="/robots">{t('More about sensors and robots', 'Mer om sensorer og roboter')}</ArrowLink>
         </div>
       </section>
 

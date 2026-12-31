@@ -6,6 +6,7 @@ import { products } from '../products'
 import useSmoothScroll from '../useSmoothScroll'
 
 const links = [
+  { to: '/robots', label: ['Sensors and robots', 'Sensorer og roboter'] },
   { to: '/about', label: ['About', 'Om oss'] },
   { to: '/customers', label: ['Customers', 'Kunder'] },
   { to: '/contact', label: ['Contact', 'Kontakt'] },
@@ -164,7 +165,7 @@ export default function Layout() {
         <Brand />
         <nav className="header__links" aria-label={t('Primary', 'Hovedmeny')}>
           <ProductsMenu />
-          {links.slice(0, 2).map((link) => (
+          {links.slice(0, 3).map((link) => (
             <NavLink key={link.to} to={link.to}>
               {t(...link.label)}
             </NavLink>

@@ -134,6 +134,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="robot-band" data-theme="light">
+        <SceneImage src="/images/robot-walk.jpg" alt={t('A humanoid robot walking its round through a sunlit technical hall', 'En humanoid robot går runden gjennom en solfylt teknisk hall')} />
+        <div className="container">
+          <h2>{t('The next colleague may be a robot', 'Den neste kollegaen kan være en robot')}</h2>
+          <div>
+            <p>
+              {t(
+                'Sensors already tell Appollo about heat, water and open doors. We are preparing the platform for humanoids and inspection robots that can go and look.',
+                'Sensorer forteller allerede Appollo om varme, vann og åpne dører. Nå gjør vi plattformen klar for humanoider og inspeksjonsroboter som kan gå og se etter.',
+              )}
+            </p>
+            <ArrowLink to="/robots">{t('Sensors and robots', 'Sensorer og roboter')}</ArrowLink>
+          </div>
+        </div>
+      </section>
+
       <section className="section" data-theme="light">
         <div className="container">
           <div className="head">
