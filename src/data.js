@@ -3,12 +3,14 @@ export const phoneHref = 'tel:+4792943090'
 export const email = 'support@appollo.no'
 export const linkedin = 'https://www.linkedin.com/company/appollo-it-consulting'
 
-export const address = 'Karoline Kristiansens vei 7, 0661 Oslo'
+export const address = 'Olaf Bulls vei 28, 0765 Oslo'
+
+// The sensors and robots page is hidden until a robot partner is in place. Set to true to show it again.
+export const showRobots = false
 
 export const partners = [
   'Oslobygg',
   'Brakon',
-  'Oslo Forsikring',
   'Kirkelig fellesråd i Oslo',
   'NOHO',
   'Kulturetaten',
@@ -30,7 +32,7 @@ export const videos = {
 export const modules = [
   {
     slug: 'property-register',
-    screen: '/images/fdvu-map.jpg',
+    screen: '/images/fdvu-properties.jpg',
     title: 'Property register',
     summary:
       'A living database of every property, building, installation and object in the portfolio.',
@@ -258,12 +260,6 @@ export const customers = [
     name: 'Brakon',
     summary: 'Property operations and AirApp under Brakon’s own brand.',
     body: 'Brakon uses the platform to keep property operations documented and follow-up visible. AirApp is available to them in a Brakon version.',
-  },
-  {
-    slug: 'oslo-forsikring',
-    name: 'Oslo Forsikring',
-    summary: 'Operational reliability, and compliance with the rules that apply.',
-    body: 'For an insurer, the record matters: what was inspected, what is still open and what has been documented. Oslo Forsikring uses Appollo to keep that picture in one place.',
   },
   {
     slug: 'kfio',

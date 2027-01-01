@@ -186,10 +186,6 @@ export const customers = {
     summary: 'Eiendomsdrift og AirApp i Brakons egen drakt.',
     body: 'Brakon bruker plattformen til å dokumentere eiendomsdriften og holde oppfølgingen synlig. AirApp er tilgjengelig for dem i en egen Brakon-versjon.',
   },
-  'oslo-forsikring': {
-    summary: 'Stabil drift, og etterlevelse av reglene som gjelder.',
-    body: 'For et forsikringsselskap er dokumentasjonen viktig: hva som er kontrollert, hva som er åpent og hva som er dokumentert. Oslo Forsikring bruker Appollo til å samle det bildet på ett sted.',
-  },
   kfio: {
     summary: 'Kirkebyggene i Oslo, blant dem Oslo domkirke.',
     body: 'Kirkelig fellesråd i Oslo (KFiO) forvalter Oslo domkirke, kirken som brukes av kongefamilien, Stortinget og regjeringen. Dokumentasjon, vedlikehold og oppfølging skjer i Appollo.',

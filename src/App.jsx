@@ -14,6 +14,7 @@ import Products from './pages/Products'
 import Robots from './pages/Robots'
 import ArrowLink from './components/ArrowLink'
 import PageHero from './components/PageHero'
+import { showRobots } from './data'
 import { useLanguage } from './i18n'
 import usePageTitle from './usePageTitle'
 
@@ -47,7 +48,7 @@ export default function App() {
         <Route path="products/airapp" element={<AirApp />} />
         <Route path="platform" element={<Navigate to="/products/fdvu" replace />} />
         <Route path="platform/:slug" element={<OldModule />} />
-        <Route path="robots" element={<Robots />} />
+        <Route path="robots" element={showRobots ? <Robots /> : <Navigate to="/" replace />} />
         <Route path="about" element={<About />} />
         <Route path="customers" element={<Customers />} />
         <Route path="customers/:slug" element={<CustomerPage />} />

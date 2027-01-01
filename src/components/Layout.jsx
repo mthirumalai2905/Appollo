@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { address, linkedin, phone, phoneHref } from '../data'
+import { address, linkedin, phone, phoneHref, showRobots } from '../data'
 import { useLanguage } from '../i18n'
 import { products } from '../products'
 import useSmoothScroll from '../useSmoothScroll'
 
 const links = [
-  { to: '/robots', label: ['Sensors and robots', 'Sensorer og roboter'] },
+  ...(showRobots ? [{ to: '/robots', label: ['Sensors and robots', 'Sensorer og roboter'] }] : []),
   { to: '/about', label: ['About', 'Om oss'] },
   { to: '/customers', label: ['Customers', 'Kunder'] },
   { to: '/contact', label: ['Contact', 'Kontakt'] },

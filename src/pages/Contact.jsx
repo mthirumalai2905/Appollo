@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { address, email, phone, phoneHref } from '../data'
+import { address, email, phone, phoneHref, showRobots } from '../data'
 import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
@@ -8,7 +8,7 @@ const topics = [
   { id: 'fdvu', label: ['Appollo FDVU', 'Appollo FDVU'] },
   { id: 'astrid', label: ['Astrid AI', 'Astrid AI'] },
   { id: 'airapp', label: ['AirApp', 'AirApp'] },
-  { id: 'robots', label: ['Sensors and robots', 'Sensorer og roboter'] },
+  ...(showRobots ? [{ id: 'robots', label: ['Sensors and robots', 'Sensorer og roboter'] }] : []),
   { id: 'fire', label: ['Fire safety (ORRABrann)', 'Brannsikkerhet (ORRABrann)'] },
   { id: 'unsure', label: ['Not sure yet', 'Ikke sikker ennå'] },
 ]

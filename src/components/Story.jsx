@@ -11,11 +11,11 @@ export default function Story() {
 
   const steps = [
     {
-      image: '/images/fdvu-map.jpg',
+      image: '/images/fdvu-properties.jpg',
       title: t('Find the building', 'Finn bygget'),
       text: t(
-        'Every property is on the map, with its drawings, installations and agreements behind it.',
-        'Alle eiendommene ligger på kartet, med tegninger, installasjoner og avtaler samlet bak hver av dem.',
+        'Every property is in one list, with its drawings, installations and agreements behind it.',
+        'Alle eiendommene ligger i én liste, med tegninger, installasjoner og avtaler samlet bak hver av dem.',
       ),
       slug: 'property-register',
       link: t('Property register', 'Eiendomsoversikt'),
