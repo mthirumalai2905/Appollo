@@ -41,7 +41,7 @@ export default function About() {
           <article>
             <h2>{t('Where to find us', 'Her finner du oss')}</h2>
             <p>
-              {t('At Fyrstikktorget, Helsfyr:', 'På Fyrstikktorget, Helsfyr:')} {address}.
+              {address}.
             </p>
           </article>
         </div>

@@ -9,6 +9,7 @@ import ProductCards from '../components/ProductCards'
 import RevealText from '../components/RevealText'
 import SceneImage from '../components/SceneImage'
 import Story from '../components/Story'
+import { showRobots } from '../data'
 import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
@@ -104,7 +105,7 @@ export default function Home() {
       <section className="section section--mist" data-theme="light">
         <div className="container">
           <div className="head">
-            <h2>{t('From the map to the finished job', 'Fra kartet til ferdig jobb')}</h2>
+            <h2>{t('From the list to the finished job', 'Fra listen til ferdig jobb')}</h2>
             <p>
               {t(
                 'These are real screens from Appollo FDVU. Follow a building through an ordinary week.',
@@ -134,6 +135,7 @@ export default function Home() {
         </div>
       </section>
 
+      {showRobots && (
       <section className="robot-band" data-theme="light">
         <SceneImage src="/images/robot-walk.jpg" alt={t('A humanoid robot walking its round through a sunlit technical hall', 'En humanoid robot går runden gjennom en solfylt teknisk hall')} />
         <div className="container">
@@ -149,6 +151,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="section" data-theme="light">
         <div className="container">

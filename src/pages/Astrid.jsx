@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import AstridDemo from '../components/AstridDemo'
 import SceneImage from '../components/SceneImage'
+import { showRobots } from '../data'
 import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
@@ -131,6 +132,7 @@ export default function Astrid() {
         </div>
       </section>
 
+      {showRobots && (
       <section className="astrid-door astrid-robot" data-theme="dark">
         <SceneImage className="astrid-hero__media" src="/astrid/robot-night.jpg" alt={t('A humanoid robot outside Astrid’s open, lit door at night', 'En humanoid robot utenfor Astrids åpne, opplyste dør om natten')} />
         <div className="container">
@@ -148,6 +150,7 @@ export default function Astrid() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="astrid-section" data-theme="dark">
         <div className="container astrid-end">

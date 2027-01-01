@@ -3,6 +3,7 @@ import Closing from '../components/Closing'
 import ModuleList from '../components/ModuleList'
 import PageHero from '../components/PageHero'
 import SceneImage from '../components/SceneImage'
+import { showRobots } from '../data'
 import { useLanguage } from '../i18n'
 import usePageTitle from '../usePageTitle'
 
@@ -43,8 +44,8 @@ export default function Fdvu() {
         <SceneImage className="stage__backdrop" src="/images/day-street.jpg" />
         <img
           className="stage__screen"
-          src="/images/fdvu-map.jpg"
-          alt={t('Appollo FDVU showing properties on a map of Oslo', 'Appollo FDVU med eiendommer på et kart over Oslo')}
+          src="/images/fdvu-properties.jpg"
+          alt={t('Appollo FDVU showing a list of properties with photos and addresses', 'Appollo FDVU med en liste over eiendommer med bilder og adresser')}
         />
       </section>
 
@@ -82,9 +83,11 @@ export default function Fdvu() {
             </figure>
           ))}
         </div>
+        {showRobots && (
         <div className="container screens-more">
           <ArrowLink to="/robots">{t('More about sensors and robots', 'Mer om sensorer og roboter')}</ArrowLink>
         </div>
+        )}
       </section>
 
       <section className="section section--mist" data-theme="light">
